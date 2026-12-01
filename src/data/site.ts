@@ -43,7 +43,7 @@ export type Talk = {
   day: DayId;
   start: string;
   speaker: Speaker;
-  placeholder: true;
+  placeholder?: true;
 };
 
 export type CoursePeriodId = "manha" | "tarde";
@@ -193,13 +193,13 @@ export const schedule: Session[] = [
   { day: "qui", start: "08:30", end: "08:50", title: "Intervalo", pause: true },
   { day: "qui", start: "10:00", end: "10:10", title: "Intervalo", pause: true },
   { day: "qui", start: "10:10", end: "10:30", title: "Apresentação cultural" },
-  { day: "qui", start: "10:30", end: "12:00", title: "Palestra de abertura", href: "/#palestras" },
+  { day: "qui", start: "10:30", end: "12:00", title: "Palestra de abertura: Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor", href: "/#palestras" },
   { day: "qui", start: "13:00", end: "15:30", title: "Minicursos da tarde", href: "/#minicursos" },
   { day: "qui", start: "13:45", end: "15:30", title: "Competição de jogos digitais", href: "/#e-sports" },
   { day: "qui", start: "13:45", end: "15:30", title: "Desafio de programação 2" },
   { day: "qui", start: "14:30", end: "14:50", title: "Intervalo", pause: true },
   { day: "qui", start: "15:30", end: "15:40", title: "Intervalo", pause: true },
-  { day: "qui", start: "15:40", end: "16:30", title: "NADIC" },
+  { day: "qui", start: "15:40", end: "16:30", title: "NADIC 5 Anos: História, impacto e futuro", href: "/#palestras" },
   { day: "qui", start: "16:30", end: "18:00", title: "Mesa-redonda", href: "/#palestras" },
   { day: "sex", start: "07:30", end: "08:30", title: "Mesa-redonda", href: "/#palestras" },
   { day: "sex", start: "08:30", end: "08:50", title: "Intervalo", pause: true },
@@ -216,11 +216,18 @@ export const talks: Talk[] = [
   {
     slug: "abertura",
     format: "Palestra de abertura",
-    title: "Tema a confirmar",
+    title: "Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor",
     day: "qui",
     start: "10:30",
-    speaker: { kind: "tba", note: "Palestrante a confirmar" },
-    placeholder: true,
+    speaker: { kind: "announced", name: "Gustavo Leitão", role: "IFRN", photo: "/speakers/gustavo-leitao.jpg" },
+  },
+  {
+    slug: "nadic-5-anos",
+    format: "Palestra",
+    title: "NADIC 5 Anos: História, impacto e futuro",
+    day: "qui",
+    start: "15:40",
+    speaker: { kind: "announced", name: "Aloysio", role: "NADIC", photo: null },
   },
   {
     slug: "mesa-redonda-quinta",

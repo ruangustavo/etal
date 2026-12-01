@@ -1780,6 +1780,13 @@ a.cta--outline:hover .cta__dot {
   font-size: var(--t-s);
   line-height: 1.2;
 }
+.course__laptop {
+  padding: 0.2rem 0.55rem;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: var(--t-s);
+  line-height: 1.2;
+}
 .course__summary:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -4px;

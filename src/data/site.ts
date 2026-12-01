@@ -69,6 +69,7 @@ export type Course = {
   vagas: number | null;
   period: CoursePeriodId;
   room: string;
+  notebook?: boolean; // classroom without computers: participants bring their own laptop
 };
 
 export type GamePhase = {
@@ -219,7 +220,7 @@ export const talks: Talk[] = [
     title: "Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor",
     day: "qui",
     start: "10:30",
-    speaker: { kind: "announced", name: "Gustavo Leitão", role: "IFRN", photo: "/speakers/gustavo-leitao.jpg" },
+    speaker: { kind: "announced", name: "Gustavo Leitão", role: "IMD · UFRN", photo: "/speakers/gustavo-leitao.jpg" },
   },
   {
     slug: "nadic-5-anos",
@@ -409,6 +410,7 @@ export const COURSES: Course[] = [
     vagas: 24,
     period: "manha",
     room: "Sala",
+    notebook: true,
   },
   {
     slug: "docker-na-pratica",
@@ -452,6 +454,7 @@ export const COURSES: Course[] = [
     vagas: 28,
     period: "manha",
     room: "Sala",
+    notebook: true,
   },
   {
     slug: "testes-e2e-com-playwright",
@@ -466,6 +469,7 @@ export const COURSES: Course[] = [
     vagas: 28,
     period: "tarde",
     room: "Sala",
+    notebook: true,
   },
   {
     slug: "agentes-autonomos-com-ia",

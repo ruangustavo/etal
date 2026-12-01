@@ -44,6 +44,7 @@ function CourseItem({ course, number }: { course: Course; number: number }) {
             <span className="course__meta">
               <span>{course.author}</span>
               <span className="course__room led">{course.room}</span>
+              {course.notebook && <span className="course__laptop led">Leve notebook</span>}
               <CourseSeats slug={course.slug} />
             </span>
           </span>
@@ -62,6 +63,9 @@ function CourseItem({ course, number }: { course: Course; number: number }) {
           <div className="course__info">
             <CourseSection title="Público-alvo" text={course.audience} />
             <CourseSection title="Pré-requisitos" text={course.requirements} />
+            {course.notebook && (
+              <CourseSection title="Leve para a sala" text="Seu notebook, com carregador. A sala não tem computadores." />
+            )}
             <CourseSection title="Conteúdo" text={course.content} />
           </div>
         </div>

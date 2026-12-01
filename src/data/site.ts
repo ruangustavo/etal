@@ -596,7 +596,7 @@ export const esports = {
 export const games: Game[] = [
   {
     slug: "clash-royale",
-    pedidos: 15,
+    pedidos: 22,
     name: "Clash Royale",
     seats: 32,
     mode: "1 × 1",
@@ -620,7 +620,7 @@ export const games: Game[] = [
   },
   {
     slug: "mortal-kombat",
-    pedidos: 18,
+    pedidos: 19,
     name: "Mortal Kombat 1",
     seats: 16,
     mode: "1 × 1",
@@ -642,7 +642,7 @@ export const games: Game[] = [
   },
   {
     slug: "fifa",
-    pedidos: 32,
+    pedidos: 33,
     name: "FIFA",
     seats: 16,
     full: true,
@@ -690,7 +690,7 @@ export const games: Game[] = [
   },
   {
     slug: "mario-kart",
-    pedidos: 14,
+    pedidos: 16,
     name: "Mario Kart 8 Deluxe",
     seats: 16,
     mode: "4 por corrida",
@@ -714,7 +714,7 @@ export const games: Game[] = [
   },
   {
     slug: "bomberman",
-    pedidos: 11,
+    pedidos: 14,
     name: "Super Bomberman R",
     seats: 32,
     mode: "8 por partida",
@@ -741,7 +741,7 @@ export const games: Game[] = [
   },
   {
     slug: "smash",
-    pedidos: 4,
+    pedidos: 5,
     name: "Super Smash Bros. Ultimate",
     seats: 8,
     mode: "Grupos e 1 × 1",

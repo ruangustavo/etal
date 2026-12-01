@@ -11,6 +11,10 @@ npm run build        # build de produção
 npm start            # serve o build
 ```
 
+## Google Analytics
+
+Com `NEXT_PUBLIC_GA_ID` (o ID de medição `G-...` do GA4) nas variáveis do projeto na Vercel, o site carrega o Analytics e conta, além das visitas, os cliques em "Inscrever-se" das competições (evento `inscricao_clique`, com a competição e o lugar do botão). Sem a variável, nada é carregado.
+
 ## Onde mudar o conteúdo
 
 Todo o conteúdo fica em `src/data/site.ts`: tema, datas, estado das inscrições, programação, palestras, minicursos, e-sports e edições anteriores. Os componentes só leem esse arquivo.

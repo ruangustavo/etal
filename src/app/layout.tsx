@@ -59,6 +59,11 @@ const jsonLd = {
   organizer: { '@type': 'Organization', name: 'IFRN Campus Pau dos Ferros', url: 'https://portal.ifrn.edu.br/campus/paudosferros/' },
 };
 
+// Google Analytics 4: só com NEXT_PUBLIC_GA_ID (G-XXXXXXXXXX) nas variáveis do projeto na Vercel. Além das visitas,
+// conta os cliques em "Inscrever-se" das competições ([data-inscricao]), para ver o quanto o site leva gente ao app.
+const GA_ID = /^G-[A-Z0-9]{4,}$/.test(process.env.NEXT_PUBLIC_GA_ID ?? '') ? process.env.NEXT_PUBLIC_GA_ID : '';
+const gaInit = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-inscricao]');if(a)gtag('event','inscricao_clique',{competicao:a.getAttribute('data-inscricao'),local:a.getAttribute('data-local')||''})});`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${mona.variable} ${doto.variable}`} suppressHydrationWarning>
@@ -87,6 +92,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
         <Motion />
+        {GA_ID ? (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga" strategy="afterInteractive">
+              {gaInit}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   );

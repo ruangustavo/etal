@@ -188,15 +188,15 @@ export const days: Day[] = [
 export const schedule: Session[] = [
   { day: "qui", start: "07:00", end: "10:00", title: "Credenciamento" },
   { day: "qui", start: "07:30", end: "10:00", title: "Minicursos da manhã", href: "/#minicursos" },
-  { day: "qui", start: "07:30", end: "10:00", title: "Capture the Flag" },
-  { day: "qui", start: "07:30", end: "10:00", title: "Desafio de programação 1" },
+  { day: "qui", start: "07:30", end: "10:00", title: "INITIUM CTF", href: "/#ctf" },
+  { day: "qui", start: "07:30", end: "10:00", title: "Competição de Programação · turno matutino", href: "/#programacao-competitiva" },
   { day: "qui", start: "08:30", end: "08:50", title: "Intervalo", pause: true },
   { day: "qui", start: "10:00", end: "10:10", title: "Intervalo", pause: true },
   { day: "qui", start: "10:10", end: "10:30", title: "Apresentação cultural" },
   { day: "qui", start: "10:30", end: "12:00", title: "Palestra de abertura: Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor", href: "/#palestras" },
   { day: "qui", start: "13:00", end: "15:30", title: "Minicursos da tarde", href: "/#minicursos" },
   { day: "qui", start: "13:45", end: "15:30", title: "Competição de jogos digitais", href: "/#e-sports" },
-  { day: "qui", start: "13:45", end: "15:30", title: "Desafio de programação 2" },
+  { day: "qui", start: "13:45", end: "15:30", title: "Competição de Programação · turno vespertino", href: "/#programacao-competitiva" },
   { day: "qui", start: "14:30", end: "14:50", title: "Intervalo", pause: true },
   { day: "qui", start: "15:30", end: "15:40", title: "Intervalo", pause: true },
   { day: "qui", start: "15:40", end: "16:30", title: "NADIC 5 Anos: História, impacto e futuro", href: "/#palestras" },
@@ -227,7 +227,7 @@ export const talks: Talk[] = [
     title: "NADIC 5 Anos: História, impacto e futuro",
     day: "qui",
     start: "15:40",
-    speaker: { kind: "announced", name: "Aloysio", role: "NADIC", photo: null },
+    speaker: { kind: "announced", name: "Aluisio Igor", role: "Coordenador do NADIC · IFRN", photo: "/speakers/aluisio-igor.jpg" },
   },
   {
     slug: "mesa-redonda-quinta",
@@ -499,6 +499,62 @@ export const COURSES: Course[] = [
     vagas: 12,
     period: "tarde",
     room: "Lab 56",
+  },
+];
+
+// CTF and programming contest: summaries of the organizers' regulations (Heitor Queiroga, INITIUM CTF, 28/11; Gean
+// Ferreira, programming contest v1.1, 30/11). Sign-up happens inside the app, on the activity page, after the SUAP
+// login; the HackerRank links only show up there, after signing up.
+export type Competition = {
+  id: string;
+  name: string;
+  kicker: string;
+  when: string;
+  title: string; // what it is, in plain words, for the hero
+  teaser: string; // one line under the title in the hero
+  glyph: string[]; // pictogram on the LED grid: '#' lit, '.' off
+  lead: string;
+  appUrl: string;
+  rulesUrl: string;
+  rules: { title: string; text: string }[];
+};
+
+export const competitions: Competition[] = [
+  {
+    id: "ctf",
+    name: "INITIUM CTF",
+    kicker: "INITIUM CTF · resposta a incidentes",
+    when: "Qui 7h30",
+    title: "Competição de segurança",
+    teaser: "INITIUM CTF: ache e contenha um ataque num terminal Linux. Quinta, 7h30.",
+    glyph: ["#......", "######.", "#######", "######.", "#......", "#......", "#......"],
+    lead: "Num terminal Linux simulado, você investiga servidores comprometidos, acha os indícios do ataque, contém a ameaça e restaura os sistemas. São 6 fases, cada uma numa infraestrutura crítica brasileira, 34 tarefas e 1h30 de prova.",
+    appUrl: "https://etal-app.nadic.com.br/?inscrever=capture-the-flag",
+    rulesUrl: "/regulamentos/initium-ctf.pdf",
+    rules: [
+      { title: "Inscrição pelo app", text: "Entre no ETAL Connect com o SUAP, abra o CTF e responda curso e turno." },
+      { title: "Velocidade conta", text: "Cada tarefa vale pontos; resolver rápido multiplica (até 3 vezes). Pedir dica ou errar comandos tira integridade, e com 0% você sai da rodada." },
+      { title: "Uma folha de consulta", text: "A única consulta permitida é uma folha de papel escrita à mão. Fora ela, nada mais é permitido." },
+      { title: "Traga seu notebook", text: "A prova é no laboratório, mas, de preferência, venha com o seu notebook." },
+    ],
+  },
+  {
+    id: "programacao-competitiva",
+    name: "Competição de Programação",
+    kicker: "Competição de Programação · HackerRank",
+    when: "2 turnos",
+    title: "Competição de programação",
+    teaser: "Desafios no HackerRank, sozinho ou em equipe de até 3. Quinta, 7h30 ou 13h45.",
+    glyph: [".##...##.", ".#.....#.", ".#.....#.", "#.......#", ".#.....#.", ".#.....#.", ".##...##."],
+    lead: "Duas horas para resolver desafios de níveis diferentes no HackerRank, com avaliação automática. Sozinho ou em equipe de até 3 pessoas, no turno matutino (quinta, 7h30) ou no vespertino (quinta, 13h45). Os resultados saem no app em até 2 horas, e a premiação é na sexta à tarde.",
+    appUrl: "https://etal-app.nadic.com.br/?inscrever=desafio-de-programacao-1",
+    rulesUrl: "/regulamentos/competicao-de-programacao.pdf",
+    rules: [
+      { title: "Inscrição pelo app", text: "Escolha o turno, se vai sozinho ou em equipe, e deixe um contato. O link da competição no HackerRank aparece no app depois da inscrição." },
+      { title: "Seu nome no HackerRank", text: "O usuário no HackerRank precisa ser o seu nome completo, igual ao da inscrição. Apelidos desclassificam." },
+      { title: "Sem IDE, internet ou IA", text: "Nada de VS Code, IntelliJ ou PyCharm, pesquisa ou IA. Compilador online e documentação só com autorização de um monitor." },
+      { title: "Notebook obrigatório", text: "Cada participante usa o próprio notebook, funcionando e com bateria." },
+    ],
   },
 ];
 

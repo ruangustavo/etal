@@ -1,4 +1,4 @@
-import { dayById, esports, games, type Game, type GamePhase } from '@/data/site';
+import { competitions, dayById, esports, games, type Competition, type Game, type GamePhase } from '@/data/site';
 
 const totalSeats = games.reduce((n, game) => n + game.seats, 0);
 const fullGames = games.filter((game) => game.pedidos >= game.seats);
@@ -31,12 +31,9 @@ function GameItem({ game, number }: { game: Game; number: number }) {
           <span className="game__heading">
             <span className="game__name led">{game.name}</span>
             <span className="game__meta">
-              <span className="game__seats led">{game.seats} vagas · {game.pedidos} pedidos</span>
-              <span>
-                {game.mode} · {game.format}
+              <span className="game__seats led">
+                {Math.max(0, game.seats - game.pedidos)} de {game.seats} vagas restantes
               </span>
-              <span>{game.days}</span>
-              <span>{game.pedidos >= game.seats ? 'Sem vagas estimadas' : `${game.seats - game.pedidos} vagas estimadas`}</span>
             </span>
           </span>
           <span className="game__sign" aria-hidden="true" />
@@ -74,7 +71,8 @@ function GameItem({ game, number }: { game: Game; number: number }) {
             </div>
             {game.pedidos >= game.seats ? (
               <p className="game__full">
-                Os pedidos atingiram a capacidade. A disponibilidade depende da conferência das inscrições e dos horários.
+                Os pedidos atingiram a capacidade; inscrições excedentes podem entrar na fila de espera. A posição e as
+                vagas dependem da conferência das inscrições e dos horários.
               </p>
             ) : null}
           </div>
@@ -95,10 +93,62 @@ function GameItem({ game, number }: { game: Game; number: number }) {
   );
 }
 
+// CTF and programming contest: the same panel as the games sign-up, with the button going to the app.
+function CompetitionBlock({ competition: c }: { competition: Competition }) {
+  return (
+    <div className="esports__signup esports__ctf" id={c.id}>
+      <div className="esports__panel field--noite">
+        <p className="esports__kicker led">{c.kicker}</p>
+        <p className="esports__dates led">{c.when}</p>
+        <p className="esports__lead">{c.lead}</p>
+        <div className="esports__actions">
+          <a
+            className="cta cta--open"
+            href={c.appUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic="0.2"
+            data-inscricao={c.id}
+            data-local="e-sports"
+          >
+            <span className="cta__dot" aria-hidden="true" />
+            <span>Inscrever-se pelo app</span>
+            <span className="sr-only"> (abre o ETAL Connect em nova aba)</span>
+          </a>
+          <a className="cta cta--outline" href={c.rulesUrl} target="_blank" rel="noopener noreferrer">
+            <span className="cta__dot" aria-hidden="true" />
+            <span>Regulamento</span>
+            <span className="sr-only"> (PDF, abre em nova aba)</span>
+          </a>
+        </div>
+      </div>
+      <ol className="esports__steps">
+        {c.rules.map((rule, i) => (
+          <li key={rule.title}>
+            <span className="esports__step-n led" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span>
+              <strong>{rule.title}</strong>
+              <span>{rule.text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export function Esports() {
   const { form, priority } = esports;
   return (
-    <section className="esports field field--lima" id="e-sports" data-tone="lima" data-edge aria-labelledby="esports-title">
+    <section
+      className="esports field field--lima"
+      id="e-sports"
+      data-tone="lima"
+      data-edge
+      aria-labelledby="esports-title"
+    >
       <div className="section-head">
         <h2 className="section-title led" id="esports-title" data-split="lines">
           E-sports
@@ -113,12 +163,13 @@ export function Esports() {
             <time dateTime={form.opens}>27</time>–<time dateTime={form.closes}>30 nov</time>
           </p>
           <p className="esports__lead">
-            {games.length} jogos, {totalSeats} vagas. A vaga é pedida num formulário à parte do SUAP, até {form.label.split(' a ')[1]}.
+            {games.length} jogos, {totalSeats} vagas. A vaga é pedida num formulário à parte do SUAP, até{' '}
+            {form.label.split(' a ')[1]}.
           </p>
           {fullGames.length ? (
             <p className="esports__full">
               <span className="node" aria-hidden="true" />
-              {fullGames.map((game) => game.name).join(', ')}: sem vagas estimadas
+              {fullGames.map((game) => game.name).join(', ')}: vagas estimadas preenchidas · fila de espera
             </p>
           ) : null}
           <div className="esports__actions">
@@ -153,7 +204,9 @@ export function Esports() {
         <div className="esports__priority-text">
           <h3 className="esports__priority-title led">Se os horários baterem</h3>
           <p>{priority.text}</p>
-          <p className="esports__priority-max">Exemplo abaixo. E nunca mais de {esports.maxGames} jogos diferentes por pessoa.</p>
+          <p className="esports__priority-max">
+            Exemplo abaixo. E nunca mais de {esports.maxGames} jogos diferentes por pessoa.
+          </p>
         </div>
         <ol className="esports__picks" aria-label="Exemplo de três opções em ordem de prioridade">
           {priority.example.map((row) => (
@@ -167,7 +220,11 @@ export function Esports() {
       </div>
 
       <h3 className="esports__list-title led">Os jogos e as regras</h3>
-      <p className="esports__source">Estimativa baseada nas respostas disponíveis em 28/11: conta a primeira e a segunda opção por matrícula, sem a reserva. Pedidos não são vagas confirmadas; a disponibilidade pode mudar após a conferência de horários e inscrições.</p>
+      <p className="esports__source">
+        Estimativa baseada nas respostas disponíveis em 28/11: conta a primeira e a segunda opção por matrícula, sem a
+        reserva. Pedidos não são vagas confirmadas; a disponibilidade pode mudar após a conferência de horários e
+        inscrições.
+      </p>
       <ul className="games">
         {games.map((game, i) => (
           <GameItem key={game.slug} game={game} number={i + 1} />
@@ -180,6 +237,11 @@ export function Esports() {
         </a>
         .
       </p>
+
+      <h3 className="esports__list-title led">CTF e programação</h3>
+      {competitions.map((c) => (
+        <CompetitionBlock key={c.id} competition={c} />
+      ))}
     </section>
   );
 }

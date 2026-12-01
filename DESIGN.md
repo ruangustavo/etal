@@ -28,6 +28,8 @@ The hero's info was too much text (a ruled block, "Quando / Onde" labels). Of fo
 
 That LED hero then read as too decorative: "excesso de LED", and the halftone took a large share of the first screen without adding anything. Of four heroes prototyped without it (one sans headline, the three days beside the theme, colour bands, a countdown), the owner chose the days; their background was "muito seco", and of four backgrounds prototyped for it (two soft lights drifting, the lattice twinkling, a neural network, a small halftone corner), the owner chose the soft lights. The halftone and the WebGL layer went with it. The event's name sits under the mark.
 
+The contests with sign-up in the app (INITIUM CTF and the programming contest) first came as a box above the title, with two lime buttons; the owner found it ugly and unclear ("não dá pra bater o olho e saber do que se trata"). They now sit in the hero's right column, above the days and in the same rows: what the contest is in plain words ("Competição de segurança", "Competição de programação"), one line on what you do and when, an "Inscrever-se" pill that opens the sign-up in the app, and a pictogram on the LED grid (a flag, braces) that fires with the link like the day numbers.
+
 A countdown to the event: of ten countdown components found in the shadcn registries and prototyped as banners (flip clocks, split-flap boards, sliding and rolling numbers, a launch card, NumberFlow), the owner chose the flip clock, in the dark tiles and lime figures of one of the split-flaps, as a bar above the header. Its figures went from Doto to Mona Sans ("letras pixelizadas tá feia"), and the "dias" label went.
 
 ## Concept

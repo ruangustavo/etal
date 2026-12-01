@@ -1,4 +1,5 @@
 import { days, site, type Registration } from '@/data/site';
+import { CompetitionsBanner } from './CompetitionsBanner';
 import { Logo } from './Logo';
 import { RegistrationCta } from './RegistrationCta';
 
@@ -24,6 +25,8 @@ export function Hero() {
           <Actions registration={site.registration} />
         </div>
       </div>
+
+      <CompetitionsBanner />
 
       <ol className="hero__days" aria-label="Os dias do evento">
         {days.map((day) => (

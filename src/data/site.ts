@@ -183,7 +183,7 @@ export const days: Day[] = [
     weekday: "Sexta",
     date: "4 de dezembro",
     isoDate: "2026-12-04",
-    summary: "Finais dos jogos, palestras, rodas de conversa, final do Desafio do NADIC e encerramento",
+    summary: "Finais dos jogos, palestra, rodas de conversa, final do Desafio do NADIC e encerramento",
   },
 ];
 
@@ -204,12 +204,10 @@ export const schedule: Session[] = [
   { day: "qui", start: "15:20", end: "16:30", title: "Palestra de abertura: Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor", href: "/#palestras" },
   { day: "qui", start: "16:30", end: "18:00", title: "Mesa-redonda · Do Planejamento à Entrega: como a IA está transformando a engenharia de software", href: "/#palestras" },
   { day: "sex", start: "07:00", end: "08:30", title: "Competição de jogos digitais: finais", href: "/#e-sports" },
-  { day: "sex", start: "07:30", end: "08:30", title: "Mesa-redonda", href: "/#palestras" },
   { day: "sex", start: "08:30", end: "08:50", title: "Intervalo", pause: true },
   { day: "sex", start: "08:50", end: "10:20", title: "Introdução à Computação Quântica · Rex Medeiros", href: "/#palestras" },
   { day: "sex", start: "10:20", end: "10:30", title: "Intervalo", pause: true },
   { day: "sex", start: "10:30", end: "12:00", title: "Rodas de conversa", href: "/#palestras" },
-  { day: "sex", start: "13:00", end: "14:30", title: "Palestra com Davi Bibiano", href: "/#palestras" },
   { day: "sex", start: "14:30", end: "14:50", title: "Intervalo", pause: true },
   { day: "sex", start: "14:50", end: "15:35", title: "Apresentação cultural" },
   { day: "sex", start: "15:35", end: "16:05", title: "Final do Desafio do NADIC" },
@@ -272,15 +270,6 @@ export const talks: Talk[] = [
     ],
   },
   {
-    slug: "mesa-redonda-sexta",
-    format: "Mesa-redonda",
-    title: "Tema a confirmar",
-    schedule: { day: "sex", start: "07:30" },
-    room: "Auditório",
-    speakers: [{ kind: "tba", note: "Participantes a confirmar" }],
-    placeholder: true,
-  },
-  {
     slug: "palestra-sexta",
     format: "Palestra",
     title: "Introdução à Computação Quântica",
@@ -300,15 +289,7 @@ export const talks: Talk[] = [
     schedule: { day: "sex", start: "10:30" },
     speakers: [{ kind: "tba", note: "Participantes a confirmar" }],
     placeholder: true,
-  },  {
-    slug: "palestra-davi-bibiano",
-    format: "Palestra",
-    title: "Tema a confirmar",
-    schedule: { day: "sex", start: "13:00" },
-    room: "Auditório",
-    speakers: [{ kind: "announced", name: "Davi Bibiano", photo: null }],
   },
-
 ];
 
 export const coursesInfo = {

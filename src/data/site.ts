@@ -33,16 +33,16 @@ export type Session = {
 };
 
 export type Speaker =
-  | { kind: "announced"; name: string; role: string; photo: string | null } // photo: a path under public/speakers
+  | { kind: "announced"; name: string; role?: string; photo: string | null } // photo: a path under public/speakers
   | { kind: "tba"; note: string };
 
 export type Talk = {
   slug: string;
   format: "Palestra de abertura" | "Palestra" | "Mesa-redonda" | "Rodas de conversa";
   title: string;
-  day: DayId;
-  start: string;
-  speaker: Speaker;
+  schedule?: { day: DayId; start: string };
+  carousel?: boolean;
+  speakers: [Speaker, ...Speaker[]];
   placeholder?: true;
 };
 
@@ -201,10 +201,10 @@ export const schedule: Session[] = [
   { day: "qui", start: "14:30", end: "14:50", title: "Intervalo", pause: true },
   { day: "qui", start: "15:30", end: "15:40", title: "Intervalo", pause: true },
   { day: "qui", start: "15:40", end: "16:30", title: "NADIC 5 Anos: História, impacto e futuro", href: "/#palestras" },
-  { day: "qui", start: "16:30", end: "18:00", title: "Mesa-redonda", href: "/#palestras" },
+  { day: "qui", start: "16:30", end: "18:00", title: "Mesa-redonda com Beatriz Soares, Fernando Lucas e Elionai Melo", href: "/#palestras" },
   { day: "sex", start: "07:30", end: "08:30", title: "Mesa-redonda", href: "/#palestras" },
   { day: "sex", start: "08:30", end: "08:50", title: "Intervalo", pause: true },
-  { day: "sex", start: "08:50", end: "10:20", title: "Palestra", href: "/#palestras" },
+  { day: "sex", start: "08:50", end: "10:20", title: "Introdução à Computação Quântica · Rex Medeiros", href: "/#palestras" },
   { day: "sex", start: "10:20", end: "10:30", title: "Intervalo", pause: true },
   { day: "sex", start: "10:30", end: "12:00", title: "Rodas de conversa", href: "/#palestras" },
   { day: "sex", start: "13:00", end: "14:30", title: "Competição de jogos digitais: finais", href: "/#e-sports" },
@@ -218,52 +218,73 @@ export const talks: Talk[] = [
     slug: "abertura",
     format: "Palestra de abertura",
     title: "Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor",
-    day: "qui",
-    start: "10:30",
-    speaker: { kind: "announced", name: "Gustavo Leitão", role: "IMD · UFRN", photo: "/speakers/gustavo-leitao.jpg" },
+    schedule: { day: "qui", start: "10:30" },
+    speakers: [{ kind: "announced", name: "Gustavo Leitão", role: "IMD · UFRN", photo: "/speakers/gustavo-leitao.jpg" }],
   },
   {
     slug: "nadic-5-anos",
+    carousel: true,
     format: "Palestra",
     title: "NADIC 5 Anos: História, impacto e futuro",
-    day: "qui",
-    start: "15:40",
-    speaker: { kind: "announced", name: "Aluisio Igor", role: "Coordenador do NADIC · IFRN", photo: "/speakers/aluisio-igor.jpg" },
+    schedule: { day: "qui", start: "15:40" },
+    speakers: [
+      { kind: "announced", name: "Aluisio Igor", role: "Coordenador do NADIC · IFRN", photo: "/speakers/aluisio-igor.jpg" },
+      { kind: "announced", name: "Luiz", photo: "/speakers/luiz.png" },
+    ],
   },
   {
     slug: "mesa-redonda-quinta",
+    carousel: true,
     format: "Mesa-redonda",
     title: "Tema a confirmar",
-    day: "qui",
-    start: "16:30",
-    speaker: { kind: "tba", note: "Participantes a confirmar" },
-    placeholder: true,
+    schedule: { day: "qui", start: "16:30" },
+    speakers: [
+      {
+        kind: "announced",
+        name: "Beatriz Soares",
+        role: "Professora de Informática no IFRN-Pau dos Ferros. Mestra em Engenharia Elétrica e de Computação e Engenheira de Computação pela Universidade Federal do Rio Grande do Norte (UFRN). Possui experiência em desenvolvimento de software, com atuação em sistemas de saúde e soluções tecnológicas.",
+        photo: "/speakers/bea.jpg",
+      },
+      {
+        kind: "announced",
+        name: "Fernando Lucas",
+        role: "Doutor em Ciência da Computação e Mestre em Inovação em Tecnologias Educacionais pela UFRN. Pesquisador do LAIS/UFRN e NAVI/UFRN, Supervisor de Inovação no ICEPi e Encarregado de Dados (DPO) do IFS. Atua nas áreas de Engenharia de Software, Saúde Digital, Governança Ágil, Gestão de Produtos Digitais e Transformação Digital no SUS.",
+        photo: "/speakers/fernando-lucas.png",
+      },
+      {
+        kind: "announced",
+        name: "Elionai Melo",
+        role: "Especialista em Desenvolvimento Full Stack e Cloud. Tech Lead dos sistemas de Regulação do SUS no LAIS/UFRN, responsável também pela esteira de CI/CD com GitHub Actions, e Desenvolvedor Full Stack na Unimed. Atua nas áreas de Engenharia de Front-end, Saúde Digital, Acessibilidade, Desenvolvimento de Software com IA e Transformação Digital no SUS.",
+        photo: "/speakers/elionai-melo.jpg",
+      },
+    ],
   },
   {
     slug: "mesa-redonda-sexta",
     format: "Mesa-redonda",
     title: "Tema a confirmar",
-    day: "sex",
-    start: "07:30",
-    speaker: { kind: "tba", note: "Participantes a confirmar" },
+    schedule: { day: "sex", start: "07:30" },
+    speakers: [{ kind: "tba", note: "Participantes a confirmar" }],
     placeholder: true,
   },
   {
     slug: "palestra-sexta",
     format: "Palestra",
-    title: "Tema a confirmar",
-    day: "sex",
-    start: "08:50",
-    speaker: { kind: "tba", note: "Palestrante a confirmar" },
-    placeholder: true,
+    title: "Introdução à Computação Quântica",
+    schedule: { day: "sex", start: "08:50" },
+    speakers: [{
+      kind: "announced",
+      name: "Rex Medeiros",
+      role: "Doutor em Engenharia Elétrica pela UFCG e pela Telecom ParisTech.",
+      photo: "/speakers/rex-medeiros.jpg",
+    }],
   },
   {
     slug: "rodas-de-conversa",
     format: "Rodas de conversa",
     title: "Temas a confirmar",
-    day: "sex",
-    start: "10:30",
-    speaker: { kind: "tba", note: "Participantes a confirmar" },
+    schedule: { day: "sex", start: "10:30" },
+    speakers: [{ kind: "tba", note: "Participantes a confirmar" }],
     placeholder: true,
   },
 ];

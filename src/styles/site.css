@@ -1524,6 +1524,48 @@ a.cta--outline:hover .cta__dot {
 .talks {
   padding: calc(var(--u) * 10) var(--gutter) calc(var(--u) * 12);
 }
+.talk__mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 2px;
+  aspect-ratio: 1;
+}
+.talk__mosaic[data-pair="true"] {
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+}
+.talk__tile {
+  position: relative;
+  overflow: hidden;
+}
+.talk__tile:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.talk__mosaic[data-pair="true"] .talk__tile:first-child {
+  grid-row: auto;
+}
+.talk__tile .talk__face {
+  height: 100%;
+  aspect-ratio: auto;
+}
+.talk__caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.5em 0.6em 0.5em;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.82));
+  color: white;
+  font-size: clamp(0.875rem, 1.25vw, 1.2rem);
+  font-weight: 660;
+  line-height: 1.15;
+  text-align: left;
+}
+.talk__tile button[aria-pressed="true"] .talk__caption {
+  box-shadow: inset 0 -2px var(--lime);
+}
+.talk .talk__tile .talk__face::after {
+  content: none;
+}
 .talks__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1536,9 +1578,46 @@ a.cta--outline:hover .cta__dot {
 }
 .talk__photo {
   position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
   margin-bottom: 0.45rem;
 }
+.talk__deck {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  background: radial-gradient(ellipse at 45% 55%, #344236, #131d17 75%);
+}
+.talk__card {
+  position: absolute;
+  top: 7%;
+  width: 73%;
+  height: 86%;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 0.7rem;
+  background: var(--noite);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.36);
+}
+.talk__card .talk__face {
+  height: 100%;
+  aspect-ratio: auto;
+}
+.talk .talk__card .talk__face::after {
+  content: none;
+}
+.talk__select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.talk__select:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -5px;
+}
 .talk__stamp {
+  pointer-events: none;
   position: absolute;
   z-index: 1;
   left: 0;
@@ -1558,6 +1637,29 @@ a.cta--outline:hover .cta__dot {
   font-weight: 680;
   line-height: 1.12;
   letter-spacing: -0.02em;
+}
+.talk__picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 0.25rem;
+}
+.talk__picker button {
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 2rem;
+  padding: 0.45em 0.85em;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t-s);
+}
+.talk__picker button[aria-pressed="true"] {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+}
+.talk__picker button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
 }
 .talk__who {
   display: grid;

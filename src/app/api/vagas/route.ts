@@ -11,7 +11,13 @@ export async function GET() {
     const vagas: Record<string, number> = {};
     for (const match of entries) {
       const title = normalize(match[2] || match[3]);
-      const candidates = COURSES.filter((course) => title.startsWith(normalize(course.title)) || normalize(course.title).startsWith(title.replace(/ minicurso de.*$/, '').trim()));
+      const candidates = COURSES.filter((course) =>
+        [course.title, course.suapTitle].some((name) => {
+          if (!name) return false;
+          const normalized = normalize(name);
+          return title.startsWith(normalized) || normalized.startsWith(title.replace(/ minicurso de.*$/, '').trim());
+        }),
+      );
       if (candidates.length === 1) vagas[candidates[0].slug] = match[1] ? Number(match[1]) : 0;
     }
     if (!Object.keys(vagas).length) throw new Error('Dados não reconhecidos');

@@ -59,6 +59,7 @@ export type CoursePeriod = {
 };
 
 export type Course = {
+  suapTitle?: string;
   slug: string;
   title: string;
   detail: string | null;
@@ -333,13 +334,14 @@ export const coursePeriods: CoursePeriod[] = [
 export const COURSES: Course[] = [
   {
     slug: "desenvolvendo-jogos-com-game-maker",
-    title: "Desenvolvendo jogos com Game Maker",
+    title: "Como começar a desenvolver jogos",
+    suapTitle: "Desenvolvendo jogos com Game Maker",
     detail:
-      "Conheça as etapas da criação de um jogo e desenvolva o seu próprio protótipo com a engine Game Maker",
+      "Conheça os fundamentos de programação e design de jogos, explore a ferramenta do minicurso e crie seu primeiro projeto.",
     requirements: "Conhecimentos básicos em lógica e programação.",
     audience: "Pessoas interessadas em desenvolvimento de jogos.",
     content:
-      "1. Entendendo os jogos de nave \n> 1.1 Origem\n> 1.2 Funcionamento\n> 1.3 Elementos do jogo\n> 1.4 Análise da estrutura\n\n2. Criação dos objetos\n> 2.1 Criação do jogador\n> 2.2 Criando o inimigo\n> 2.3 Criando o boss\n\n3. Criação do fluxo do jogo\n> 3.1 Implementando loop de gameplay\n> 3.2 Fazendo a montagem\n> 3.3 Criando o fluxo principal\n\n4. Polimento e publicação\n> 4.1 Polimento geral\n> 4.2 Compartilhamento\n> 4.3 Recebendo feedback e criando patches",
+      "1. Por que criar jogos: Explore o potencial dos jogos como forma de expressão criativa, aprendizado e entretenimento, descobrindo o que torna o desenvolvimento de jogos tão interessante.\n\n2. Por onde começar: Conheça os primeiros passos para desenvolver um jogo, desde a concepção de ideias até os fundamentos da programação e do design.\n\n3. Apresentação do programa: Conheça a ferramenta que será utilizada no minicurso, seus recursos principais e como ela funciona no desenvolvimento de jogos.\n\n4. Prática de desenvolvimento: Coloque os conhecimentos em prática criando seu primeiro projeto, experimentando ferramentas e aplicando conceitos básicos de desenvolvimento.",
     author: "Caio Enzo Bessa de Oliveira",
     picture: "/participants/caio-enzo.jpeg",
     vagas: 18,

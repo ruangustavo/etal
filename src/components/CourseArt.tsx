@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 // Small illustrations use the same square-pixel language as the event identity.
 const art: Record<string, { label: string; drawing: ReactNode }> = {
-  'desenvolvendo-jogos-com-game-maker': { label: 'GAME / MAKER', drawing: <><path d="M36 68h12V56h12v12h12v12H60v12H48V80H36zM110 67h12v12h-12zM129 79h12v12h-12z"/><path d="M24 51h124v48H24z" fill="none" stroke="currentColor" strokeWidth="4"/></> },
+  'desenvolvendo-jogos-com-game-maker': { label: 'JOGOS', drawing: <><path d="M36 68h12V56h12v12h12v12H60v12H48V80H36zM110 67h12v12h-12zM129 79h12v12h-12z"/><path d="M24 51h124v48H24z" fill="none" stroke="currentColor" strokeWidth="4"/></> },
   'design-e-arquitetura-de-sistemas-entendendo-como-sistemas-escalam-e-se-comunicam': { label: 'SYSTEM / DESIGN', drawing: <><path d="M76 36h24v24H76zM30 91h24v24H30zM76 91h24v24H76zM122 91h24v24h-24z"/><path d="M88 60v16M42 91V76h92v15" fill="none" stroke="currentColor" strokeWidth="4"/></> },
   'processamento-de-imagens-com-react-native-e-opencv': { label: 'IMAGEM / MOBILE', drawing: <><path d="M43 32h58v96H43z" fill="none" stroke="currentColor" strokeWidth="4"/><path d="M52 104l15-22 11 11 9-14 10 25zM80 57h9v9h-9zM113 52h21v4h-17v17h-4zM134 88v20h-21v-4h17V88z"/></> },
   'git-e-github-sem-medo-do-primeiro-commit-ao-primeiro-conflito': { label: 'GIT / GITHUB', drawing: <><path d="M50 35h10v90H50zM116 35h10v30c0 21-20 28-42 28H55v-8h29c18 0 32-5 32-20z"/><circle cx="55" cy="37" r="11"/><circle cx="55" cy="123" r="11"/><circle cx="121" cy="37" r="11"/></> },

@@ -176,14 +176,14 @@ export const days: Day[] = [
     weekday: "Quinta",
     date: "3 de dezembro",
     isoDate: "2026-12-03",
-    summary: "Minicursos, competições, palestra de abertura e mesa-redonda",
+    summary: "Minicursos, competições, NADIC 5 Anos, palestra de abertura e mesa-redonda",
   },
   {
     id: "sex",
     weekday: "Sexta",
     date: "4 de dezembro",
     isoDate: "2026-12-04",
-    summary: "Mesa-redonda, palestra, rodas de conversa, finais e encerramento",
+    summary: "Finais dos jogos, palestras, rodas de conversa, final do Desafio do NADIC e encerramento",
   },
 ];
 
@@ -191,27 +191,29 @@ export const schedule: Session[] = [
   { day: "qui", start: "07:00", end: "10:00", title: "Credenciamento" },
   { day: "qui", start: "07:30", end: "10:00", title: "Minicursos da manhã", href: "/#minicursos" },
   { day: "qui", start: "07:30", end: "10:00", title: "INITIUM CTF", href: "/#ctf" },
+  { day: "qui", start: "07:30", end: "10:00", title: "Competição de jogos digitais", href: "/#e-sports" },
   { day: "qui", start: "07:30", end: "10:00", title: "Competição de Programação · turno matutino", href: "/#programacao-competitiva" },
   { day: "qui", start: "08:30", end: "08:50", title: "Intervalo", pause: true },
   { day: "qui", start: "10:00", end: "10:10", title: "Intervalo", pause: true },
   { day: "qui", start: "10:10", end: "10:30", title: "Apresentação cultural" },
-  { day: "qui", start: "10:30", end: "12:00", title: "Palestra de abertura: Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor", href: "/#palestras" },
-  { day: "qui", start: "13:00", end: "15:30", title: "Minicursos da tarde", href: "/#minicursos" },
-  { day: "qui", start: "13:45", end: "15:30", title: "Competição de jogos digitais", href: "/#e-sports" },
-  { day: "qui", start: "13:45", end: "15:30", title: "Competição de Programação · turno vespertino", href: "/#programacao-competitiva" },
+  { day: "qui", start: "10:30", end: "12:00", title: "NADIC 5 Anos: História, impacto e futuro", href: "/#palestras" },
+  { day: "qui", start: "13:00", end: "15:20", title: "Minicursos da tarde", href: "/#minicursos" },
+  { day: "qui", start: "13:45", end: "15:20", title: "Competição de jogos digitais", href: "/#e-sports" },
+  { day: "qui", start: "13:45", end: "15:20", title: "Competição de Programação · turno vespertino", href: "/#programacao-competitiva" },
   { day: "qui", start: "14:30", end: "14:50", title: "Intervalo", pause: true },
-  { day: "qui", start: "15:30", end: "15:40", title: "Intervalo", pause: true },
-  { day: "qui", start: "15:40", end: "16:30", title: "NADIC 5 Anos: História, impacto e futuro", href: "/#palestras" },
+  { day: "qui", start: "15:20", end: "16:30", title: "Palestra de abertura: Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor", href: "/#palestras" },
   { day: "qui", start: "16:30", end: "18:00", title: "Mesa-redonda · Do Planejamento à Entrega: como a IA está transformando a engenharia de software", href: "/#palestras" },
+  { day: "sex", start: "07:00", end: "08:30", title: "Competição de jogos digitais: finais", href: "/#e-sports" },
   { day: "sex", start: "07:30", end: "08:30", title: "Mesa-redonda", href: "/#palestras" },
   { day: "sex", start: "08:30", end: "08:50", title: "Intervalo", pause: true },
   { day: "sex", start: "08:50", end: "10:20", title: "Introdução à Computação Quântica · Rex Medeiros", href: "/#palestras" },
   { day: "sex", start: "10:20", end: "10:30", title: "Intervalo", pause: true },
   { day: "sex", start: "10:30", end: "12:00", title: "Rodas de conversa", href: "/#palestras" },
-  { day: "sex", start: "13:00", end: "14:30", title: "Competição de jogos digitais: finais", href: "/#e-sports" },
+  { day: "sex", start: "13:00", end: "14:30", title: "Palestra com Davi Bibiano", href: "/#palestras" },
   { day: "sex", start: "14:30", end: "14:50", title: "Intervalo", pause: true },
   { day: "sex", start: "14:50", end: "15:35", title: "Apresentação cultural" },
-  { day: "sex", start: "15:35", end: "16:20", title: "Entrega dos prêmios e encerramento" },
+  { day: "sex", start: "15:35", end: "16:05", title: "Final do Desafio do NADIC" },
+  { day: "sex", start: "16:05", end: "16:30", title: "Entrega dos prêmios e encerramento" },
 ];
 
 export const talks: Talk[] = [
@@ -219,7 +221,7 @@ export const talks: Talk[] = [
     slug: "abertura",
     format: "Palestra de abertura",
     title: "Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor",
-    schedule: { day: "qui", start: "10:30" },
+    schedule: { day: "qui", start: "15:20" },
     room: "Auditório",
     speakers: [{ kind: "announced", name: "Gustavo Leitão", role: "IMD · UFRN", photo: "/speakers/gustavo-leitao.jpg" }],
   },
@@ -228,7 +230,7 @@ export const talks: Talk[] = [
     carousel: true,
     format: "Palestra",
     title: "NADIC 5 Anos: História, impacto e futuro",
-    schedule: { day: "qui", start: "15:40" },
+    schedule: { day: "qui", start: "10:30" },
     room: "Auditório",
     speakers: [
       { kind: "announced", name: "Aluisio Igor", role: "Coordenador do NADIC · IFRN", photo: "/speakers/aluisio-igor.jpg" },
@@ -298,7 +300,15 @@ export const talks: Talk[] = [
     schedule: { day: "sex", start: "10:30" },
     speakers: [{ kind: "tba", note: "Participantes a confirmar" }],
     placeholder: true,
+  },  {
+    slug: "palestra-davi-bibiano",
+    format: "Palestra",
+    title: "Tema a confirmar",
+    schedule: { day: "sex", start: "13:00" },
+    room: "Auditório",
+    speakers: [{ kind: "announced", name: "Davi Bibiano", photo: null }],
   },
+
 ];
 
 export const coursesInfo = {
@@ -320,7 +330,7 @@ export const coursePeriods: CoursePeriod[] = [
     label: "Tarde",
     day: "qui",
     start: "13:00",
-    end: "15:30",
+    end: "15:20",
     pause: { start: "14:30", end: "14:50" },
   },
 ];
@@ -442,8 +452,7 @@ export const COURSES: Course[] = [
     picture: "/participants/klaywin-ryan.png",
     vagas: 24,
     period: "manha",
-    room: "Sala",
-    notebook: true,
+    room: "Lab 114",
   },
   {
     slug: "docker-na-pratica",
@@ -486,8 +495,7 @@ export const COURSES: Course[] = [
     picture: "/participants/hian-sebasthian.png",
     vagas: 28,
     period: "manha",
-    room: "Sala",
-    notebook: true,
+    room: "Lab 42",
   },
   {
     slug: "testes-e2e-com-playwright",
@@ -501,8 +509,7 @@ export const COURSES: Course[] = [
     picture: "/participants/heitor-queiroga.png",
     vagas: 28,
     period: "tarde",
-    room: "Sala",
-    notebook: true,
+    room: "Lab 42",
   },
   {
     slug: "agentes-autonomos-com-ia",
@@ -596,7 +603,7 @@ export const competitions: Competition[] = [
 ];
 
 export const esports = {
-  intro: "Sete campeonatos em dois dias: classificatórias na quinta à tarde, finais na sexta.",
+  intro: "Sete campeonatos em dois dias, nos labs 109 e 113: classificatórias na quinta, de manhã e à tarde, e finais na sexta de manhã.",
   form: {
     url: "https://docs.google.com/forms/d/e/1FAIpQLSfKQr_OtfQr6-2hNgA7OK0tOYAIZIYu0__-57aGoLb5kJizCw/viewform",
     opens: "2026-11-27",

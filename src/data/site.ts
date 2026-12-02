@@ -585,7 +585,7 @@ export const competitions: Competition[] = [
     title: "Competição de programação",
     teaser: "Desafios no HackerRank, individual. Quinta, 7h30 ou 13h45.",
     glyph: [".##...##.", ".#.....#.", ".#.....#.", "#.......#", ".#.....#.", ".#.....#.", ".##...##."],
-    lead: "Duas horas para resolver desafios de níveis diferentes no HackerRank, com avaliação automática. Individual, aberta a estudantes e ao público externo, no turno matutino (quinta, 7h30) ou no vespertino (quinta, 13h45). Os resultados saem no app em até 2 horas, e a premiação é na sexta à tarde.",
+    lead: "Desafios de níveis diferentes no HackerRank, com avaliação automática. Individual, aberta a estudantes e ao público externo, no turno matutino (quinta, das 7h30 às 10h) ou no vespertino (quinta, das 13h45 às 15h20). Os resultados saem no app em até 2 horas, e a premiação é na sexta à tarde.",
     appUrl: "https://etal-app.nadic.com.br/?inscrever=desafio-de-programacao-1",
     rulesUrl: "/regulamentos/competicao-de-programacao.pdf",
     rules: [

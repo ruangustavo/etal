@@ -177,7 +177,7 @@ export const days: Day[] = [
     weekday: "Quinta",
     date: "3 de dezembro",
     isoDate: "2026-12-03",
-    summary: "Minicursos, competições, NADIC 5 Anos, palestra de abertura e mesa-redonda",
+    summary: "Minicursos, competições, NADIC 5 Anos, apresentações culturais e mesa-redonda",
   },
   {
     id: "sex",
@@ -202,7 +202,7 @@ export const schedule: Session[] = [
   { day: "qui", start: "13:45", end: "15:20", title: "Competição de jogos digitais", href: "/#e-sports" },
   { day: "qui", start: "13:45", end: "15:20", title: "Competição de Programação · turno vespertino", href: "/#programacao-competitiva" },
   { day: "qui", start: "14:30", end: "14:50", title: "Intervalo", pause: true },
-  { day: "qui", start: "15:20", end: "16:30", title: "Palestra de abertura: Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor", href: "/#palestras" },
+  { day: "qui", start: "15:30", end: "16:20", title: "Apresentação cultural" },
   { day: "qui", start: "16:30", end: "18:00", title: "Mesa-redonda · Do Planejamento à Entrega: como a IA está transformando a engenharia de software", href: "/#palestras" },
   { day: "sex", start: "07:00", end: "08:30", title: "Competição de jogos digitais: finais", href: "/#e-sports" },
   { day: "sex", start: "08:30", end: "08:50", title: "Intervalo", pause: true },
@@ -217,14 +217,6 @@ export const schedule: Session[] = [
 ];
 
 export const talks: Talk[] = [
-  {
-    slug: "abertura",
-    format: "Palestra de abertura",
-    title: "Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor",
-    schedule: { day: "qui", start: "15:20" },
-    room: "Auditório",
-    speakers: [{ kind: "announced", name: "Gustavo Leitão", role: "IMD · UFRN", photo: "/speakers/gustavo-leitao.jpg" }],
-  },
   {
     slug: "nadic-5-anos",
     carousel: true,

@@ -183,7 +183,7 @@ export const days: Day[] = [
     weekday: "Sexta",
     date: "4 de dezembro",
     isoDate: "2026-12-04",
-    summary: "Finais dos jogos, palestra, rodas de conversa, final do Desafio do NADIC e encerramento",
+    summary: "Finais dos jogos, palestras, rodas de conversa, final do Desafio do NADIC e encerramento",
   },
 ];
 
@@ -208,6 +208,7 @@ export const schedule: Session[] = [
   { day: "sex", start: "08:50", end: "10:20", title: "Introdução à Computação Quântica · Rex Medeiros", href: "/#palestras" },
   { day: "sex", start: "10:20", end: "10:30", title: "Intervalo", pause: true },
   { day: "sex", start: "10:30", end: "12:00", title: "Rodas de conversa", href: "/#palestras" },
+  { day: "sex", start: "13:00", end: "14:30", title: "Edge: O futuro a gente inventa · Davi Bibiano Brito", href: "/#palestras" },
   { day: "sex", start: "14:30", end: "14:50", title: "Intervalo", pause: true },
   { day: "sex", start: "14:50", end: "15:35", title: "Apresentação cultural" },
   { day: "sex", start: "15:35", end: "16:05", title: "Final do Desafio do NADIC" },
@@ -289,6 +290,19 @@ export const talks: Talk[] = [
     schedule: { day: "sex", start: "10:30" },
     speakers: [{ kind: "tba", note: "Participantes a confirmar" }],
     placeholder: true,
+  },
+  {
+    slug: "palestra-davi-bibiano",
+    format: "Palestra",
+    title: "Edge: O futuro a gente inventa",
+    schedule: { day: "sex", start: "13:00" },
+    room: "Auditório",
+    speakers: [{
+      kind: "announced",
+      name: "Davi Bibiano Brito",
+      role: "Doutor em Engenharia Elétrica e de Computação e Professor Associado II do Instituto de Computação da UFAL.",
+      photo: "/speakers/davi-bibiano.jpg",
+    }],
   },
 ];
 

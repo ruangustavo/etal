@@ -41,6 +41,7 @@ export type Talk = {
   format: "Palestra de abertura" | "Palestra" | "Mesa-redonda" | "Rodas de conversa";
   title: string;
   schedule?: { day: DayId; start: string };
+  room?: string;
   carousel?: boolean;
   speakers: [Speaker, ...Speaker[]];
   placeholder?: true;
@@ -201,7 +202,7 @@ export const schedule: Session[] = [
   { day: "qui", start: "14:30", end: "14:50", title: "Intervalo", pause: true },
   { day: "qui", start: "15:30", end: "15:40", title: "Intervalo", pause: true },
   { day: "qui", start: "15:40", end: "16:30", title: "NADIC 5 Anos: História, impacto e futuro", href: "/#palestras" },
-  { day: "qui", start: "16:30", end: "18:00", title: "Mesa-redonda com Beatriz Soares, Fernando Lucas e Elionai Melo", href: "/#palestras" },
+  { day: "qui", start: "16:30", end: "18:00", title: "Mesa-redonda · Do Planejamento à Entrega: como a IA está transformando a engenharia de software", href: "/#palestras" },
   { day: "sex", start: "07:30", end: "08:30", title: "Mesa-redonda", href: "/#palestras" },
   { day: "sex", start: "08:30", end: "08:50", title: "Intervalo", pause: true },
   { day: "sex", start: "08:50", end: "10:20", title: "Introdução à Computação Quântica · Rex Medeiros", href: "/#palestras" },
@@ -219,6 +220,7 @@ export const talks: Talk[] = [
     format: "Palestra de abertura",
     title: "Quem escreve o código agora? IA e o futuro da profissão de desenvolvedor",
     schedule: { day: "qui", start: "10:30" },
+    room: "Auditório",
     speakers: [{ kind: "announced", name: "Gustavo Leitão", role: "IMD · UFRN", photo: "/speakers/gustavo-leitao.jpg" }],
   },
   {
@@ -227,6 +229,7 @@ export const talks: Talk[] = [
     format: "Palestra",
     title: "NADIC 5 Anos: História, impacto e futuro",
     schedule: { day: "qui", start: "15:40" },
+    room: "Auditório",
     speakers: [
       { kind: "announced", name: "Aluisio Igor", role: "Coordenador do NADIC · IFRN", photo: "/speakers/aluisio-igor.jpg" },
       { kind: "announced", name: "Luiz", photo: "/speakers/luiz.png" },
@@ -236,8 +239,9 @@ export const talks: Talk[] = [
     slug: "mesa-redonda-quinta",
     carousel: true,
     format: "Mesa-redonda",
-    title: "Tema a confirmar",
+    title: "Do Planejamento à Entrega: como a IA está transformando a engenharia de software",
     schedule: { day: "qui", start: "16:30" },
+    room: "Auditório",
     speakers: [
       {
         kind: "announced",
@@ -257,6 +261,12 @@ export const talks: Talk[] = [
         role: "Especialista em Desenvolvimento Full Stack e Cloud. Tech Lead dos sistemas de Regulação do SUS no LAIS/UFRN, responsável também pela esteira de CI/CD com GitHub Actions, e Desenvolvedor Full Stack na Unimed. Atua nas áreas de Engenharia de Front-end, Saúde Digital, Acessibilidade, Desenvolvimento de Software com IA e Transformação Digital no SUS.",
         photo: "/speakers/elionai-melo.jpg",
       },
+      {
+        kind: "announced",
+        name: "Alex Amorim",
+        role: "Mestre em Ciência da Computação pela Universidade Federal de Sergipe (UFS) e bacharel em Sistemas de Informação pelo Instituto Federal de Sergipe (IFS). Atua como Analista de Sistemas no Banco do Estado de Sergipe (Banese), na área de Crédito Comercial, e é pesquisador do Laboratório de Inovação Tecnológica em Saúde (LAIS/UFRN), onde exerce liderança técnica em projetos de transformação digital na saúde pública. Entre os projetos de destaque estão os sistemas RN+ Vacina, no Rio Grande do Norte, e Vacina e Confia, no Espírito Santo. Possui experiência em desenvolvimento de software, liderança de equipes, integração de sistemas e inovação tecnológica, com foco na construção de soluções que geram impacto positivo para a sociedade.",
+        photo: "/speakers/alex-amorim.png",
+      },
     ],
   },
   {
@@ -264,6 +274,7 @@ export const talks: Talk[] = [
     format: "Mesa-redonda",
     title: "Tema a confirmar",
     schedule: { day: "sex", start: "07:30" },
+    room: "Auditório",
     speakers: [{ kind: "tba", note: "Participantes a confirmar" }],
     placeholder: true,
   },
@@ -272,6 +283,7 @@ export const talks: Talk[] = [
     format: "Palestra",
     title: "Introdução à Computação Quântica",
     schedule: { day: "sex", start: "08:50" },
+    room: "Auditório",
     speakers: [{
       kind: "announced",
       name: "Rex Medeiros",

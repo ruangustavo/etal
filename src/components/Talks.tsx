@@ -16,7 +16,7 @@ export function Talks() {
             key={talk.slug}
             talk={talk}
             carousel={talk.carousel}
-            stamp={talk.schedule && `${dayById(talk.schedule.day).weekday.slice(0, 3)} ${talk.schedule.start}`}
+            stamp={talk.schedule && `${dayById(talk.schedule.day).weekday.slice(0, 3)} ${talk.schedule.start}${talk.room ? ` · ${talk.room}` : ''}`}
           />
         ))}
       </ol>
